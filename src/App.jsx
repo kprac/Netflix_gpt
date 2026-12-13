@@ -1,7 +1,9 @@
+import Body from './component/Body'
+
 const App = () => {
   return (
     <div>
-      <h1>Hello, React!</h1>
+      <Body/>
     </div>
   )
 }
