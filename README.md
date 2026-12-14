@@ -5,6 +5,9 @@
 - Header 
 - Login Form 
 - SignUp Form 
+- Routing 
+- Form Validation
+- useRef hook
 
 
 # Features 

@@ -1,11 +1,24 @@
 import React from "react";
 import Header from "./Header";
+import { checkValidData, } from "../utils/validation";
+import { useRef } from "react";
 
 const Login = () => {
   const [signInForm, setSignInForm] = React.useState(true);
+  const [errormsg, setErrormsg] = React.useState(null);
+
+  const email = useRef(null);
+  const password = useRef(null);
+  const name = useRef(null);
+  
+  const handleButtonClick = () => {
+    checkValidData(email.current.value, password.current.value, name.current.value);
+
+    const error = checkValidData(email.current.value, password.current.value, name.current.value);
+    setErrormsg(error);
+  };
 
   const toggleSignInForm = () => {
-    console.log("Toggle Sign In/Sign Up form");
     setSignInForm(!signInForm);
   };
   return (
@@ -23,12 +36,16 @@ const Login = () => {
       <div className="absolute inset-0 bg-black/60 z-[1]"></div>
 
       <div className="relative z-10 flex justify-center items-center min-h-screen">
-        <form className="bg-black/75 p-12 rounded-lg flex flex-col w-96">
+        <form
+          onSubmit={(e) => e.preventDefault()}
+          className="bg-black/75 p-12 rounded-lg flex flex-col w-96"
+        >
           <h1 className="text-white text-3xl font-bold mb-6">
             {signInForm ? "Sign In" : "Sign Up"}
           </h1>
 
           <input
+            ref={email}
             type="text"
             placeholder="Email address"
             className="p-3 mb-4 bg-gray-700 text-white rounded"
@@ -36,6 +53,7 @@ const Login = () => {
 
           {!signInForm && (
             <input
+              ref={name}
               type="text"
               placeholder="Full Name"
               className="p-3 mb-4 bg-gray-700 text-white rounded"
@@ -43,14 +61,16 @@ const Login = () => {
           )}
 
           <input
+            ref={password}
             type="password"
             placeholder="Password"
             className="p-3 mb-6 bg-gray-700 text-white rounded"
           />
-
+          <p className="text-red-500 text-lg py-4">{errormsg}</p>
           <button
             type="submit"
             className="p-3 bg-red-600 text-white rounded-md hover:bg-red-700"
+            onClick={handleButtonClick}
           >
             {signInForm ? "Sign In" : "Sign Up"}
           </button>
